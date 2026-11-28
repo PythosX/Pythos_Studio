@@ -1,0 +1,16 @@
+{
+  "title": "Yahan article ka title likhein",
+  "seoTitle": "Optional: Google ke liye alag title (60 characters tak)",
+  "excerpt": "Card aur search mein dikhne wali 1-2 line ki summary.",
+  "description": "SEO meta description, 150-160 characters ke andar.",
+  "category": "AI",
+  "tags": ["tag-one", "tag-two"],
+  "author": "Pythos Studio",
+  "date": "2026-11-28",
+  "updated": "2026-11-28",
+  "readingTime": 5,
+  "cover": "images/cover.webp",
+  "coverAlt": "Cover image ka chhota description",
+  "featured": false,
+  "published": true
+}
