@@ -1,0 +1,77 @@
+<p>For years, AI coding help mostly meant finishing the line you had already started. You typed a function, an assistant suggested the next few lines, and you decided whether to accept them. That is still useful—but a newer kind of tool is changing the shape of the work. <strong>AI coding agents can take a goal, inspect a codebase, plan a sequence of edits, use development tools and check whether the result works.</strong></p>
+<p>That shift matters because real software tasks rarely live in one file. A login bug might involve a form, an API route, a database query, a test and a configuration file. An agentic workflow tries to handle that connected task instead of merely completing the current line.</p>
+<div class="callout"><b>The short version</b>Autocomplete predicts code while you write. A coding agent works toward a task across a repository using tools such as file search, editing, terminals and tests. The agent can do more—but its output still needs developer review.</div>
+
+<h2>Autocomplete versus an AI coding agent</h2>
+<p>Autocomplete is usually local and immediate. It uses the nearby code and context to suggest a completion. You remain in the loop for each edit, and the tool normally does not decide on its own to inspect a separate module or run the full test suite.</p>
+<p>An agent is given a broader objective, such as “add password-reset support and tests.” Depending on its permissions and environment, it may:</p>
+<ul>
+<li>Search the repository to understand how authentication currently works.</li>
+<li>Read related files, project instructions and existing tests.</li>
+<li>Break the request into smaller implementation steps.</li>
+<li>Edit several connected files, such as a route, UI component and test.</li>
+<li>Run commands, tests, linters or type checks.</li>
+<li>Inspect failures, revise its changes and try again.</li>
+<li>Prepare a summary or a proposed pull request for a human to review.</li>
+</ul>
+<p>These are not completely separate product categories. One editor can offer inline completion, chat and agent modes. The difference is the <em>workflow and level of delegated action</em>, not simply whether the product has an AI model inside it.</p>
+
+<h2>How an agent works inside a repository</h2>
+<p>Think of a repository as a small city. A code-completion tool helps you finish a sentence on the street where you are standing. An agent first looks at the map, finds the buildings connected to your task, makes changes, then checks whether the roads still connect.</p>
+<ol>
+<li><strong>Understand the request:</strong> It turns a natural-language goal into an initial plan and may ask for missing details.</li>
+<li><strong>Explore the codebase:</strong> It searches filenames and symbols, reads relevant modules, and looks for conventions or instructions.</li>
+<li><strong>Plan the change:</strong> It identifies likely files, dependencies, edge cases and validation steps.</li>
+<li><strong>Make edits:</strong> It uses available tools to create or modify code. Some environments apply edits directly; others propose patches.</li>
+<li><strong>Run checks:</strong> It can run the project's tests, build, linter or type checker when those tools are available.</li>
+<li><strong>Iterate and report:</strong> It reads failures, attempts fixes and reports what changed—ideally including checks that passed and those it could not run.</li>
+</ol>
+<p>For example, a request to add a “save for later” feature may require a button, a state model, persistence, an API call and tests. An agent can trace the existing patterns and make a coordinated change. It may also discover that the project already has a bookmark system and reuse it instead of creating a second one.</p>
+
+<h2>Why this is different from asking AI to write a function</h2>
+<p>The big change is the feedback loop. A basic code generator can produce a plausible function and stop. An agent can use the repository's own tools to gather evidence about its work. A failing test becomes new information; a missing import becomes something it can inspect and correct.</p>
+<p>Modern development environments increasingly combine codebase-aware chat, multi-file editing, terminal access, background sessions and parallel agents. The <a href="https://code.visualstudio.com/docs/agents/overview" target="_blank" rel="noopener">Visual Studio Code agents overview</a>, for example, distinguishes inline suggestions from agents that can work across a workspace or multiple projects. Its guidance also stresses reviewing diffs and validating changes before integrating them.</p>
+
+<h2>What developers gain—and what they do not</h2>
+<p>Agents can reduce the mechanical work involved in exploring unfamiliar code, writing routine tests, updating documentation, tracing errors and implementing well-scoped features. They can be especially useful when a task has a clear expected outcome and a reliable test suite.</p>
+<p>But faster editing is not the same as better engineering. An agent can misunderstand an ambiguous requirement, choose an unsuitable library, overlook a privacy concern, make a test pass without testing the important behaviour, or change a neighbouring feature by accident. It can also confidently describe a check it never actually ran if the workflow is poorly designed.</p>
+<div class="callout warn"><b>Important</b>A passing test suite is evidence, not a guarantee. Tests only cover the cases they execute, and an agent's explanation is not proof that every requirement has been met.</div>
+<p>Developers remain responsible for deciding what should be built, defining acceptance criteria, reviewing architecture and security implications, protecting secrets, checking dependency changes and deciding what is safe to merge. The agent can perform actions; it cannot take responsibility for the product.</p>
+
+<h2>A practical workflow for using agents safely</h2>
+<p>Start with a narrow task rather than asking an agent to “improve the whole app.” A useful instruction names the desired behaviour, constraints and checks. For example:</p>
+<pre><code class="language-text">Goal: Add a search filter to the article archive.
+Constraints:
+- Follow the existing HTML/CSS/JavaScript structure.
+- Do not add dependencies.
+- Keep the current category filters working.
+Acceptance checks:
+- Search matches article titles and excerpts.
+- Empty results show a helpful message.
+- Existing filters still work together with search.
+- Run the available validation and build commands.
+Before finishing, summarise changed files and checks run.</code></pre>
+<p>Then use a review loop:</p>
+<ul>
+<li>Commit or back up the working version before a large task.</li>
+<li>Give the agent only the permissions it needs.</li>
+<li>Ask it to inspect before editing when the architecture is unfamiliar.</li>
+<li>Review the diff, not just the final explanation.</li>
+<li>Run tests yourself for important behaviour and inspect security-sensitive changes carefully.</li>
+<li>Keep secrets, production credentials and destructive actions outside an agent's unrestricted reach.</li>
+</ul>
+
+<h2>Where agentic development is heading</h2>
+<p>The likely direction is not “developers disappear.” It is that more developers spend time specifying outcomes, coordinating automated work and evaluating results. Agents may handle more of the routine path from issue to patch, while humans focus on product decisions, system design, trade-offs and accountability.</p>
+<p>That also raises new questions: How should teams measure agent-generated code quality? How much autonomy is appropriate for production systems? How can organisations audit tool use and protect private repository data? These are engineering and governance questions—not just model-quality questions.</p>
+
+<h2>The takeaway</h2>
+<p>AI coding agents move AI assistance from suggesting the next line toward completing a multi-step development task. Their value comes from repository context, tool use and iteration—not from being magically autonomous. Treat them like fast collaborators: give them a clear task, provide safe boundaries, inspect their work and verify the result.</p>
+<p>For more practical development foundations, read our <a href="/blog/git-github-for-beginners">Git and GitHub beginner guide</a> and <a href="/blog/python-automation-for-beginners">Python automation guide</a>.</p>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/agents/overview" target="_blank" rel="noopener">Visual Studio Code: Build with AI / Agents overview</a> — agent capabilities, workspace scope and review guidance.</li>
+<li><a href="https://code.visualstudio.com/docs/agents/guides/overview" target="_blank" rel="noopener">Visual Studio Code: Agent tutorials and guides</a> — examples covering codebase exploration, bug fixes, features and test validation.</li>
+<li><a href="https://www.enisa.europa.eu/sites/default/files/2026-09/ENISA%20Technical%20Advisory-AI-assisted-software-development-draft.pdf" target="_blank" rel="noopener">ENISA: Technical Advisory on AI-assisted software development (draft)</a> — discussion of coding assistants, agents and associated risks.</li>
+</ul>

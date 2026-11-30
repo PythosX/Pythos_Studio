@@ -1,0 +1,22 @@
+{
+  "title": "From Writing Code to Managing AI: The New Era of Software Development",
+  "seoTitle": "AI Coding Agents: How Software Development Is Changing",
+  "excerpt": "AI coding agents can explore repositories, edit multiple files, run tests and iterate on fixes. Here is how they differ from autocomplete—and where developers still matter.",
+  "description": "Learn how AI coding agents work, how they differ from autocomplete, and why code review, testing and human control still matter.",
+  "category": "AI & Development",
+  "tags": [
+    "AI coding agents",
+    "agentic software development",
+    "AI programming",
+    "developer tools",
+    "software engineering"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 8,
+  "cover": "images/cover.webp",
+  "coverAlt": "Abstract dark interface showing a developer workflow moving from a prompt to code files, tests and review",
+  "featured": false,
+  "published": true
+}
