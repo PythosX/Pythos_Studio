@@ -1,0 +1,22 @@
+{
+  "title": "Cloudflare Workers: Server ke bina code internet par kaise chalta hai?",
+  "seoTitle": "Cloudflare Workers Explained in Hinglish — Serverless Computing",
+  "excerpt": "Har backend ke liye apna traditional server manage karna zaroori nahi. Cloudflare Workers jaise edge platforms request ke paas code run karte hain. Concept, use cases aur limitations ko simple language mein samjhein.",
+  "description": "Cloudflare Workers aur serverless edge computing ko beginner-friendly Hinglish mein samjhein, with request flow, use cases, limitations and a small example.",
+  "category": "Developer Toolkit",
+  "tags": [
+    "cloudflare-workers",
+    "serverless",
+    "edge-computing",
+    "backend",
+    "javascript"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 8,
+  "cover": "images/cover.svg",
+  "coverAlt": "Edge computing network with distributed cloud nodes connected across a globe",
+  "featured": false,
+  "published": true
+}

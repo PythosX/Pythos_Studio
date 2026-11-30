@@ -1,0 +1,40 @@
+<p>Backend banana hai, lekin server setup, patching aur infrastructure manage karne ka mood nahi? Yahin par serverless platforms ka concept interesting ho jaata hai. Cloudflare Workers aapko JavaScript, TypeScript aur supported languages mein code ko Cloudflare ke global network par run karne dete hain.</p>
+<div class="callout"><b>Simple idea</b>Cloudflare Worker ek small server-side program hai jo incoming request receive karke response return kar sakta hai. Aapko traditional server machine provision aur maintain karne ki zaroorat nahi hoti.</div>
+
+<h2>Serverless ka matlab server nahi hota?</h2>
+<p>Naam thoda confusing hai. Serverless ka matlab ye nahi ki duniya mein server exist hi nahi karta. Servers provider manage karta hai; developer application code aur configuration par focus karta hai. Billing, execution limits aur platform rules provider ke plan par depend karte hain.</p>
+
+<h2>Workers ka request flow</h2>
+<ol><li>User browser ya app se request bhejta hai.</li><li>Request Cloudflare network tak pahunchti hai.</li><li>Configured route ke liye Worker execute hota hai.</li><li>Worker request inspect karta hai, logic run karta hai aur zaroorat par other services call karta hai.</li><li>Worker response return karta hai.</li></ol>
+<p>Edge computing ka idea ye hai ki computation user ke comparatively paas ke network location par run ho sakti hai. Actual latency user, routing, data location aur external services par depend karti hai — har request magically instant nahi ho jaati.</p>
+
+<h2>Ek minimal Worker example</h2>
+<p>Ye conceptual JavaScript handler ek simple text response return karta hai. Deployment se pehle current Cloudflare documentation ke mutabik project setup aur entry point configure karein.</p>
+<pre><code class="language-javascript">export default {
+  async fetch(request, env, ctx) {
+    return new Response('Hello from Pythos Studio!', {
+      headers: {
+        'content-type': 'text/plain; charset=utf-8'
+      }
+    });
+  }
+};</code></pre>
+<p>Yahan <code>fetch</code> incoming request handle karta hai. <code>request</code> mein incoming request details hoti hain, <code>env</code> bindings/environment configuration access karne ke liye hota hai, aur <code>ctx</code> execution context provide karta hai.</p>
+
+<h2>Workers kis kaam aa sakte hain?</h2>
+<ul><li><strong>API endpoints:</strong> frontend ke liye backend routes banana.</li><li><strong>Request validation:</strong> input check karke appropriate response dena.</li><li><strong>Authentication helpers:</strong> token/session verification jaise backend tasks.</li><li><strong>Webhooks:</strong> external services se incoming events receive karna.</li><li><strong>Edge logic:</strong> redirects, headers aur request routing.</li></ul>
+
+<h2>Workers aur traditional server mein difference</h2>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Workers</th><th>Traditional server</th></tr></thead><tbody><tr><td>Infrastructure</td><td>Provider managed</td><td>Aap/provider manage karta hai</td></tr><tr><td>Deployment</td><td>Platform workflow</td><td>VM/container/server setup</td></tr><tr><td>Runtime</td><td>Platform-supported runtime</td><td>Broader OS/runtime control ho sakta hai</td></tr><tr><td>Long-running tasks</td><td>Execution constraints apply</td><td>Architecture ke hisaab se more control</td></tr><tr><td>Best fit</td><td>Request-driven edge logic</td><td>Custom services and workloads</td></tr></tbody></table></div>
+
+<h2>Important limitations samajhna zaroori hai</h2>
+<p>Workers har backend problem ka universal solution nahi hain. Execution duration, CPU time, memory, request size, supported APIs aur pricing limits plan aur platform updates ke saath change ho sakte hain. Database ya file storage ke liye suitable external services/bindings configure karne pad sakte hain.</p>
+<ul><li>Long-running background workloads ke liye architecture carefully choose karein.</li><li>Secrets ko source code mein hardcode na karein; secure bindings/secrets use karein.</li><li>External API calls fail ho sakti hain, isliye timeout/error handling plan karein.</li><li>Production se pehle official docs mein current limits aur pricing verify karein.</li></ul>
+
+<h2>Frontend ke saath kaise fit hota hai?</h2>
+<p>Suppose aapki static website Vercel par host hai aur ek form ko private API key ke saath third-party service call karni hai. Browser se secret expose karne ke bajaye frontend request Worker endpoint ko bhej sakta hai. Worker secret ko server-side rakhta hai, input validate karta hai aur upstream API se communicate karta hai.</p>
+<p>Is setup mein CORS, authentication, abuse prevention, rate limiting aur error handling ko properly configure karna zaroori hai. Sirf Worker URL public kar dena complete security design nahi hai.</p>
+
+<h2>Key takeaways</h2>
+<ul><li>Serverless mein infrastructure provider manage karta hai; server phir bhi hota hai.</li><li>Workers request-driven code ko Cloudflare network par execute karte hain.</li><li>APIs, webhooks aur lightweight backend logic common use cases hain.</li><li>Execution limits aur pricing current documentation se verify karein.</li><li>Secrets backend side par rakhein aur input validation zaroor karein.</li></ul>
+<p>Official starting point ke liye <a href="https://developers.cloudflare.com/workers/">Cloudflare Workers documentation</a> dekhein. Agar API concept naya hai, toh hamara <a href="/blog/apis-explained-how-apps-communicate">API explained guide</a> pehle padhna helpful rahega.</p>
