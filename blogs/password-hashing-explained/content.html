@@ -1,0 +1,36 @@
+<p>Jab aap kisi website par account banate hain, toh aap expect karte hain ki aapka password safe rahega. Lekin website ko password store kaise karna chahiye? Kya database mein original password save kar dena enough hai? Nahi — responsible systems ko passwords plain text mein store nahi karne chahiye.</p>
+<div class="callout"><b>Quick answer</b>Password hashing ek one-way transformation hai. Website password ko suitable password-hashing algorithm se process karke hash store karti hai. Login ke waqt entered password ko verify kiya jaata hai; original password ko database se read nahi kiya jaata.</div>
+
+<h2>Encryption aur hashing same nahi hain</h2>
+<p>Encryption generally reversible hoti hai: correct key se encrypted data decrypt kiya ja sakta hai. Hashing ka goal fixed-format digest banana hota hai jahan original input ko hash se practically recover karna design goal nahi hota.</p>
+<p>Password storage ke liye ordinary fast hash function use karna sahi approach nahi. Password hashing algorithms intentionally slow aur configurable cost ke saath design kiye jaate hain, taaki large-scale guessing expensive ho.</p>
+
+<h2>Hash ka basic idea</h2>
+<p>Hash function input ko digest mein map karta hai. Same input aur same algorithm/settings se same output milta hai. Lekin password storage ke liye sirf generic hash digest enough nahi hota — salt aur dedicated password-hashing algorithm important hain.</p>
+<p>Ek important property: secure password storage ko original password ko log ya display karne ki zaroorat nahi honi chahiye.</p>
+
+<h2>Salt kya hota hai?</h2>
+<p>Salt ek unique random value hoti hai jo har password ke hash process ke saath use ki jaati hai. Isse same password choose karne wale do users ke stored results different ho sakte hain. Salt database mein hash ke saath store hota hai; ye secret key nahi hota.</p>
+<p>Salt precomputed lookup tables ke against protection improve karta hai. Lekin salt alone weak passwords ko strong nahi bana deta — users ko strong, unique passwords choose karne chahiye aur services ko proper password hashing use karni chahiye.</p>
+
+<h2>Login verification kaise hota hai?</h2>
+<ol><li>User login form mein password enter karta hai.</li><li>Server us account ka stored salt aur hashing parameters read karta hai.</li><li>Server entered password ko same password-hashing process se verify karta hai.</li><li>Verification match ho toh authentication continue hoti hai; otherwise login reject hota hai.</li></ol>
+<p>Modern password-hashing libraries verification function provide karti hain. Developers ko khud cryptographic algorithm design nahi karna chahiye.</p>
+
+<h2>Kaunse algorithms use hote hain?</h2>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>High-level note</th></tr></thead><tbody><tr><td>Argon2id</td><td>Modern choice; memory-hard design</td></tr><tr><td>bcrypt</td><td>Widely supported adaptive password hash</td></tr><tr><td>scrypt</td><td>Memory-hard password-based function</td></tr><tr><td>PBKDF2</td><td>Established password-based key derivation function</td></tr></tbody></table></div>
+<p>Best choice platform, library support aur current security guidance par depend karta hai. New systems ke liye OWASP Password Storage Cheat Sheet aur framework ki official security guidance check karein.</p>
+
+<h2>Fast hash password ke liye kyun nahi?</h2>
+<p>SHA-256 jaise general-purpose cryptographic hashes bahut fast compute hone ke liye designed hain. Ye file integrity ya other cryptographic use cases mein useful hain, lekin password storage mein attackers ko bahut saare guesses rapidly try karne ka advantage de sakte hain.</p>
+<div class="callout warn"><b>Security rule</b>Passwords ko plain SHA-256 ya MD5 se hash karke store na karein. Established password-hashing library aur suitable parameters use karein. Custom crypto banana avoid karein.</div>
+
+<h2>Developer ke liye safe checklist</h2>
+<ul><li>Argon2id, bcrypt, scrypt ya suitable PBKDF2 implementation use karein.</li><li>Har password ke liye unique salt library se generate karwaayein.</li><li>Work factor/parameters current guidance ke mutabik configure karein.</li><li>Passwords, reset tokens aur secrets logs mein print na karein.</li><li>HTTPS use karein, taaki transit mein credentials protected rahein.</li><li>Multi-factor authentication aur secure password-reset flow consider karein.</li><li>Compromised credentials ke liye incident response plan rakhein.</li></ul>
+
+<h2>Agar database leak ho jaaye toh?</h2>
+<p>Proper password hashing breach ke impact ko reduce kar sakti hai, lekin breach ko harmless nahi banati. Attackers weak passwords guess karne ki koshish kar sakte hain. Isliye unique passwords, password managers, MFA, rate limiting aur timely incident response sab important hain.</p>
+
+<h2>Final recap</h2>
+<p>Password hashing ka purpose password ko safely verify karna hai bina original password store kiye. Salt unique hota hai, dedicated password-hashing algorithms deliberately costly hote hain, aur implementation trusted libraries se honi chahiye. Security ek single feature nahi — multiple layers ka combination hai.</p>
+<p>Web applications ke backend ko samajhne ke liye hamara <a href="/blog/apis-explained-how-apps-communicate">API guide</a> bhi dekhein. Aur hamesha secrets ko repository mein accidentally commit hone se bachane ke liye <a href="/blog/git-github-for-beginners">Git/GitHub guide</a> ka <code>.gitignore</code> section yaad rakhein.</p>

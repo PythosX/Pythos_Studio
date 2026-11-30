@@ -1,0 +1,22 @@
+{
+  "title": "Passwords ko website kaise store karti hai? Hashing ka simple breakdown",
+  "seoTitle": "Password Hashing Explained — Websites Passwords Kaise Secure Karti Hain",
+  "excerpt": "Responsible websites ko aapka original password plain text mein store nahi karna chahiye. Hashing, salt aur password verification ka process samjhein, aur jaaniye ki fast general-purpose hashes password storage ke liye kyun suitable nahi.",
+  "description": "Password hashing, salt, verification aur Argon2id/bcrypt jaise password-hashing algorithms ko safe, beginner-friendly Hinglish mein samjhein.",
+  "category": "Tech Explained",
+  "tags": [
+    "cybersecurity",
+    "password-hashing",
+    "hashing",
+    "salt",
+    "web-security"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 8,
+  "cover": "images/cover.svg",
+  "coverAlt": "Digital password field transformed into abstract one-way cryptographic hash symbols",
+  "featured": false,
+  "published": true
+}
