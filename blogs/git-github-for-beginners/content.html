@@ -1,0 +1,70 @@
+<p>Kabhi aisa hua hai ki aapne project mein change kiya, sab kuch toot gaya, aur aapko purana working version wapas chahiye tha? Ya fir <code>final</code>, <code>final2</code>, <code>final-REAL</code> naam ki files ban gayi? <strong>Git</strong> isi problem ka solution hai.</p>
+<div class="callout"><b>Yaad rakhein</b>Git ek tool hai jo aapke computer par chalta hai. GitHub ek website hai jahan aap apni Git repository online rakhte hain. Dono alag cheezein hain.</div>
+
+<h2>Git aur GitHub mein fark</h2>
+<ul>
+<li><strong>Git:</strong> aapke code ka history record karta hai. Internet ke bina bhi chalta hai.</li>
+<li><strong>GitHub:</strong> code ko online save karta hai, doosron ke saath share aur collaborate karne ke liye.</li>
+</ul>
+
+<h2>Shuruaat: setup aur pehli repository</h2>
+<p>Pehle Git install karein, phir apna naam aur email ek baar set karein.</p>
+<pre><code class="language-bash">git config --global user.name "Aapka Naam"
+git config --global user.email "aap@example.com"
+
+mkdir my-project
+cd my-project
+git init</code></pre>
+<p><code>git init</code> folder ko ek repository bana deta hai. Ab Git is folder ki har change par nazar rakh sakta hai.</p>
+
+<h2>Roz ki 4 commands</h2>
+<pre><code class="language-bash">git status            # kya badla hai?
+git add .             # saari changes ko "stage" karo
+git commit -m "Homepage ka layout banaya"
+git log --oneline     # purane commits ki list</code></pre>
+<p>Soch sakte hain ki <code>add</code> saaman ko dabbe mein rakhna hai, aur <code>commit</code> us dabbe par label lagakar shelf par rakhna hai. Commit message chhota lekin saaf likhein: <em>kya</em> badla, wo likhein.</p>
+
+<h2>Branch: bina dar ke experiment</h2>
+<p>Branch ek alag raasta hai. Main code ko chhedhe bina aap naya feature try kar sakte hain.</p>
+<pre><code class="language-bash">git branch                 # saari branches
+git switch -c new-navbar   # nayi branch banao aur uspar jao
+# ... kaam karein, add, commit ...
+git switch main            # wapas main par
+git merge new-navbar       # feature ko main mein milao</code></pre>
+
+<h2>GitHub par push karna</h2>
+<ol>
+<li>GitHub par ek khali repository banayein (README ya license add na karein).</li>
+<li>Uska URL copy karein aur neeche wali commands chalayein.</li>
+</ol>
+<pre><code class="language-bash">git remote add origin https://github.com/aapka-username/my-project.git
+git branch -M main
+git push -u origin main</code></pre>
+<p>Aage se sirf <code>git push</code> kaafi hai. Doosre computer par project laane ke liye <code>git clone &lt;url&gt;</code> use karein, aur naye changes laane ke liye <code>git pull</code>.</p>
+
+<h2>10 commands ek nazar mein</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Kaam</th></tr></thead>
+<tbody>
+<tr><td><code>git init</code></td><td>Nayi repository shuru karna</td></tr>
+<tr><td><code>git status</code></td><td>Current halat dekhna</td></tr>
+<tr><td><code>git add .</code></td><td>Changes stage karna</td></tr>
+<tr><td><code>git commit -m "..."</code></td><td>Snapshot save karna</td></tr>
+<tr><td><code>git log --oneline</code></td><td>History dekhna</td></tr>
+<tr><td><code>git switch -c naam</code></td><td>Nayi branch banana</td></tr>
+<tr><td><code>git merge naam</code></td><td>Branch milana</td></tr>
+<tr><td><code>git push</code></td><td>Code GitHub par bhejna</td></tr>
+<tr><td><code>git pull</code></td><td>Naye changes laana</td></tr>
+<tr><td><code>git clone url</code></td><td>Repository copy karna</td></tr>
+</tbody></table></div>
+
+<h2>Aam galtiyan aur unka hal</h2>
+<ul>
+<li><strong>Galat file add ho gayi:</strong> <code>git restore --staged file.txt</code> se stage se hataein.</li>
+<li><strong>Commit message galat likha:</strong> abhi push nahi kiya ho toh <code>git commit --amend -m "naya message"</code>.</li>
+<li><strong>Password ya API key commit ho gayi:</strong> key turant badal dein. Sirf file delete karna kaafi nahi, kyunki history mein wo rehti hai.</li>
+</ul>
+<div class="callout warn"><b>Dhyan dein</b><code>.env</code> jaisi secret files ko <code>.gitignore</code> mein daal dein, taaki wo kabhi GitHub par na jaayein.</div>
+
+<h2>Aage kya seekhein</h2>
+<p>Pull request, merge conflict suljhana aur GitHub Pages se free website host karna agle kadam hain. Agar aap code automate karna chahte hain, toh humara <a href="/blog/python-automation-for-beginners">Python automation guide</a> bhi dekhein.</p>

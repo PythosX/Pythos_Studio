@@ -1,0 +1,16 @@
+{
+  "title": "Git aur GitHub beginners ke liye: 10 commands jo roz kaam aayengi",
+  "seoTitle": "Git aur GitHub Beginners Guide — 10 Zaroori Commands (Hinglish)",
+  "excerpt": "Git kya hai, GitHub se kya alag hai, aur init, add, commit, branch, merge, push jaisi 10 commands — simple examples ke saath, Hinglish mein.",
+  "description": "Git aur GitHub beginners ke liye: repository banana, commit, branch, merge, push aur aam galtiyan — 10 zaroori commands Hinglish mein samjhaye gaye.",
+  "category": "Coding",
+  "tags": ["git", "github", "version-control", "beginners"],
+  "author": "Pythos Studio",
+  "date": "2026-11-29",
+  "updated": "2026-11-29",
+  "readingTime": 7,
+  "cover": "images/cover.webp",
+  "coverAlt": "Git branch graph with glowing commit nodes splitting and merging",
+  "featured": false,
+  "published": true
+}

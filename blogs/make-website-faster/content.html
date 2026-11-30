@@ -1,0 +1,65 @@
+<p>Aap kisi website par click karte hain aur wo 5 second tak load hi nahi hoti. Kitne log wait karte hain? Bahut kam. Speed sirf technical baat nahi hai, ye seedha <strong>visitors, sales aur Google ranking</strong> par asar daalti hai.</p>
+<div class="callout"><b>Pehle naapein, phir sudharein</b>Apni site ko <a href="https://pagespeed.web.dev">PageSpeed Insights</a> par test karein. Score aur suggestions dekhkar hi kaam shuru karein, andaze se nahi.</div>
+
+<h2>Core Web Vitals kya hain</h2>
+<p>Google teen cheezein naapta hai:</p>
+<ul>
+<li><strong>LCP:</strong> sabse bada content kitni jaldi dikhta hai. Target: 2.5 second se kam.</li>
+<li><strong>INP:</strong> click ya tap par page kitni jaldi jawab deta hai. Target: 200 ms se kam.</li>
+<li><strong>CLS:</strong> loading ke time layout kitna "hilta" hai. Target: 0.1 se kam.</li>
+</ul>
+
+<h2>1. Images chhoti karein</h2>
+<p>Zyadatar slow sites ki sabse badi wajah bhaari images hoti hain. <code>WebP</code> ya <code>AVIF</code> format use karein aur image ko utni hi badi rakhein jitni screen par dikhni hai.</p>
+<pre><code class="language-html">&lt;img src="hero.webp" alt="Hero image" width="1280" height="720"&gt;</code></pre>
+<p><code>width</code> aur <code>height</code> dene se layout shift (CLS) bhi rukta hai.</p>
+
+<h2>2. Lazy loading lagayein</h2>
+<p>Jo images scroll karne ke baad dikhengi, unhe pehle load karne ki zaroorat nahi.</p>
+<pre><code class="language-html">&lt;img src="card.webp" alt="Card" loading="lazy" decoding="async"&gt;</code></pre>
+<p>Lekin sabse upar wali (hero) image par lazy loading na lagayein, uspar <code>fetchpriority="high"</code> behtar hai.</p>
+
+<h2>3. Fonts kam aur smart rakhein</h2>
+<ul>
+<li>2 se zyada font family na rakhein, aur sirf zaroori weights load karein.</li>
+<li><code>font-display: swap</code> use karein taaki text turant dikhe.</li>
+</ul>
+<pre><code class="language-css">@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-display: swap;
+}</code></pre>
+
+<h2>4. JavaScript kam bhejein</h2>
+<p>Har extra library browser ka kaam badhati hai. Sochiye: kya sach mein poori library chahiye, ya 10 line ka code kaafi hai? Script ko <code>defer</code> ya <code>type="module"</code> ke saath load karein taaki page rendering na ruke.</p>
+<pre><code class="language-html">&lt;script src="/app.js" defer&gt;&lt;/script&gt;</code></pre>
+
+<h2>5. Caching sahi lagayein</h2>
+<p>CSS, JS aur images ko browser mein cache karwaayein taaki dobara aane wale visitor ke liye site turant khule. Vercel par ye <code>vercel.json</code> ke headers se hota hai.</p>
+<pre><code class="language-json">{
+  "headers": [{
+    "source": "/assets/(.*)",
+    "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+  }]
+}</code></pre>
+
+<h2>6. CDN use karein</h2>
+<p>CDN aapki files ko duniya bhar ke servers par rakhta hai, jisse visitor ko paas wale server se content milta hai. Vercel, Netlify aur Cloudflare ye default dete hain.</p>
+
+<h2>7. Unused CSS aur plugins hataein</h2>
+<p>Purane plugins, unused fonts aur chhote kaam ke liye bhaari libraries hatane se bhi kaafi farak padta hai. Chrome DevTools ka <em>Coverage</em> tab dikhata hai ki kitna code kabhi use hi nahi hua.</p>
+
+<h2>8. Third-party scripts par nazar rakhein</h2>
+<p>Ads, chat widgets aur analytics tools site ko dheema kar sakte hain. Sirf wahi rakhein jo sach mein kaam ke hain, aur baaki ko page load ke baad load karein.</p>
+
+<h2>Quick checklist</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Kaam</th><th>Asar</th></tr></thead>
+<tbody>
+<tr><td>Images WebP mein badlein</td><td>Bahut zyada</td></tr>
+<tr><td>Lazy loading</td><td>Zyada</td></tr>
+<tr><td>JS kam karein</td><td>Zyada</td></tr>
+<tr><td>Caching</td><td>Repeat visitors ke liye bahut</td></tr>
+<tr><td>Fonts optimise</td><td>Medium</td></tr>
+</tbody></table></div>
+<p>Ek saath sab kuch na badlein. Pehle images se shuru karein, score dobara naapein, phir agla kadam lein. Code ke saath apna kaam organize karna ho toh <a href="/blog/git-github-for-beginners">Git aur GitHub guide</a> bhi padhein.</p>
