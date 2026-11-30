@@ -1,0 +1,22 @@
+{
+  "title": "API kya hoti hai? Apps ek doosre se baat kaise karti hain",
+  "seoTitle": "API Explained in Hinglish — Apps Ek Doosre Se Kaise Baat Karti Hain",
+  "excerpt": "Weather app ko mausam ka data khud collect nahi karna padta. API ke through wo doosre system se information maang sakti hai. Samjhte hain API ka actual role, request-response aur ek practical example.",
+  "description": "API kya hai, request aur response kaise kaam karte hain, REST API, JSON aur API keys ko beginner-friendly Hinglish examples ke saath samjhein.",
+  "category": "Web Development",
+  "tags": [
+    "api",
+    "rest-api",
+    "json",
+    "web-development",
+    "beginners"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 8,
+  "cover": "images/cover.svg",
+  "coverAlt": "Two software applications exchanging structured data through an API bridge",
+  "featured": false,
+  "published": true
+}
