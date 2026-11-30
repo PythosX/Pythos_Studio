@@ -1,0 +1,89 @@
+<p>AI features are moving into customer support, education, finance, healthcare and everyday business software. But adding a model to an application also adds new security questions: What data can it access? Can someone manipulate its prompts? Who checks its decisions? Can the organisation trace which model version produced an output?</p>
+<p>On <strong>4 November 2026</strong>, the Indian Computer Emergency Response Team (CERT-In) published <em>Artificial Intelligence (AI) Security Auditing Guidelines v1.0</em>. The 107-page document sets out a risk-based framework for auditing AI systems across their lifecycle. For Indian developers and organisations, it is a useful signal that AI security needs to be treated as part of normal engineering governance—not as a final checkbox.</p>
+<div class="callout"><b>What this guide covers</b>The framework includes four risk tiers, nine core audit domains and additional requirements for generative AI, RAG, agentic AI, multimodal systems and multi-agent architectures. The exact audit depth depends on the system's risk and applicable external obligations.</div>
+
+<h2>What are the CERT-In AI Security Auditing Guidelines?</h2>
+<p>CERT-In is India's national agency for responding to cybersecurity incidents. Its AI Security Auditing Guidelines v1.0 provide a structured way to assess the governance, security, privacy, fairness, transparency, resilience and auditability of AI systems.</p>
+<p>The document says it is intended for AI systems developed, procured, deployed or operated by organisations in India, as well as systems processing Indian data or providing AI-enabled services to Indian users. It is aimed at a broad group: government bodies, public-sector organisations, critical infrastructure operators, regulated entities, private organisations, AI developers, AI service providers and auditors.</p>
+<p>It is important to read the framework accurately. It sets out risk-tiered audit controls and maps them alongside applicable laws, regulations and other external requirements. It should not be casually described as a single new law that makes every control equally mandatory for every small app. Organisations need to determine which controls apply to their risk tier and which separate legal or sectoral requirements apply to them.</p>
+
+<h2>The four AI risk tiers explained</h2>
+<p>Rather than treating every AI system as equally risky, the framework classifies systems into four tiers. Factors include potential impact, decision-making autonomy, data sensitivity, scale and exposure, sector criticality and the ability to explain or reverse decisions.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Risk tier</th><th>General meaning</th><th>Example context</th></tr></thead>
+<tbody>
+<tr><td><strong>Tier 1 — Low</strong></td><td>Limited impact; mainly advisory or assistive outputs with little autonomy.</td><td>A low-impact internal helper that suggests wording for a draft.</td></tr>
+<tr><td><strong>Tier 2 — Moderate</strong></td><td>AI influences services or business processes, with defined human oversight and recoverable impact.</td><td>A customer-support assistant that proposes responses for staff approval.</td></tr>
+<tr><td><strong>Tier 3 — High</strong></td><td>Potential for significant harm or disruption, requiring stronger assurance.</td><td>An AI system supporting consequential decisions in a sensitive service.</td></tr>
+<tr><td><strong>Tier 4 — Critical</strong></td><td>Severe or systemic impact, requiring the highest level of governance and independent assurance.</td><td>AI embedded in critical infrastructure or high-impact autonomous operations.</td></tr>
+</tbody></table></div>
+<p>These are explanatory examples, not automatic classifications. The same technical model can fall into different tiers depending on what it does, who relies on it and what happens if it fails. Organisations are expected to document the assessment and revisit the tier when the system or its use changes materially.</p>
+
+<h2>The nine core audit domains</h2>
+<p>The guidelines organise the main audit work into nine areas that together cover the AI lifecycle:</p>
+<ol>
+<li><strong>AI governance and accountability:</strong> clear ownership, policies, risk assessments and decision-making responsibility.</li>
+<li><strong>Data lifecycle, quality and privacy:</strong> data provenance, authorised use, access controls, retention, quality and privacy protection.</li>
+<li><strong>Model risk management:</strong> model inventories, version control, validation, performance and retirement processes.</li>
+<li><strong>AI ethics, bias and fairness:</strong> identifying and monitoring unfair outcomes and representation gaps.</li>
+<li><strong>Explainability and transparency:</strong> suitable documentation and explanations for decisions, proportionate to the use case.</li>
+<li><strong>Security, adversarial resilience and incident reporting:</strong> threat modelling, adversarial testing, vulnerability assessment, model integrity and incident response.</li>
+<li><strong>Continuous monitoring and drift management:</strong> tracking changes in data, model behaviour, performance and fairness after deployment.</li>
+<li><strong>Human oversight and decision accountability:</strong> meaningful review, intervention and escalation for important decisions.</li>
+<li><strong>Third-party and AI supply-chain assurance:</strong> checking vendors, models, libraries, APIs and other dependencies.</li>
+</ol>
+<p>This is broader than traditional application security. A system can have secure servers and still be unsafe if its training data is untrustworthy, its model changes without review or its AI output cannot be traced.</p>
+
+<h2>What changes for generative AI and AI agents?</h2>
+<p>The document includes additional requirements for generative AI, retrieval-augmented generation (RAG), agentic AI, multimodal AI, multi-agent systems and autonomous or cyber-physical AI.</p>
+<p>For a developer, that means an audit may look beyond the model API. It may examine:</p>
+<ul>
+<li><strong>Prompt injection:</strong> whether untrusted text can manipulate an assistant into ignoring intended instructions.</li>
+<li><strong>Data leakage:</strong> whether prompts, retrieved documents, logs or model outputs expose confidential information.</li>
+<li><strong>RAG security:</strong> whether document sources, indexing, permissions and vector stores preserve access boundaries.</li>
+<li><strong>Excessive agency:</strong> whether an agent has more tool permissions than its task requires.</li>
+<li><strong>Memory and multi-agent risks:</strong> whether stored context or messages between agents can be tampered with or expose data.</li>
+<li><strong>Supply-chain risks:</strong> whether external models, plugins, packages and APIs are checked and tracked.</li>
+</ul>
+<div class="callout warn"><b>Practical design rule</b>Do not give an AI agent unrestricted access just because it can use tools. Apply least privilege, keep approval gates for consequential actions, log important operations and provide a way to stop or roll back unsafe behaviour.</div>
+
+<h2>Privacy, model inventories and audit evidence</h2>
+<p>The framework treats data governance as a core security concern. Teams should be able to explain where data came from, why it is being processed, who can access it, how long it is retained and how it is protected. Sensitive information should not casually flow into prompts, training pipelines, debugging logs or third-party services.</p>
+<p>It also describes model registries and AI bills of materials (AIBOMs). An AIBOM can record details such as model name and version, provider, cryptographic hash, source and licence, datasets, software dependencies, prompts, guardrail configurations, embedding models, vector databases, tools and deployment components.</p>
+<p>For a software team, this points toward a simple habit: treat model artefacts and AI configuration as versioned production dependencies. Record what is deployed, who approved it, what it can access and what changed between releases.</p>
+
+<h2>Human oversight is an engineering control</h2>
+<p>Human oversight should not mean adding a person to click “approve” without context. The framework emphasises accountability, review and the ability to intervene. A reviewer needs enough information to understand the decision, challenge it and escalate unusual cases.</p>
+<p>For high-impact workflows, teams should define which actions require human approval, what evidence the reviewer sees, how overrides are recorded and what happens when the AI system is unavailable or behaves unexpectedly. This is especially important for systems that can take actions through tools or APIs.</p>
+
+<h2>Does the six-hour incident reporting timeline apply?</h2>
+<p>The AI guidelines refer to reporting AI-related security incidents within the applicable six-hour timeline and to forensic readiness, including log retention. That six-hour requirement is rooted in CERT-In's separate <a href="https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf" target="_blank" rel="noopener">Cyber Security Directions dated 28 April 2022</a>, which require specified reportable cyber incidents to be reported within six hours of noticing them or being informed about them.</p>
+<p>So this should not be presented as a brand-new six-hour rule invented by the November 2026 AI document, nor should readers assume every AI model error is automatically a reportable cyber incident. Organisations need to assess whether an event meets the applicable incident-reporting criteria and follow the relevant CERT-In directions and guidance.</p>
+
+<h2>A practical checklist for Indian development teams</h2>
+<p>Even if you are building a small AI-enabled product, these habits make the system easier to secure and maintain:</p>
+<ul>
+<li>Keep an inventory of AI models, versions, providers and owners.</li>
+<li>Document the intended use, data categories and likely impact of each AI feature.</li>
+<li>Apply access control to prompts, retrieved documents, logs and model endpoints.</li>
+<li>Use least-privilege permissions for tools and agents.</li>
+<li>Test for prompt injection, data leakage and unsafe tool use before release.</li>
+<li>Track model, prompt, guardrail and dependency changes.</li>
+<li>Monitor performance and data drift after deployment.</li>
+<li>Define human approval and rollback procedures for consequential actions.</li>
+<li>Preserve relevant logs and document an incident-response process.</li>
+<li>Map applicable CERT-In, sectoral, contractual and privacy requirements with qualified compliance support.</li>
+</ul>
+
+<h2>The takeaway</h2>
+<p>CERT-In's AI Security Auditing Guidelines v1.0 give Indian organisations a structured way to think about AI risk across the full lifecycle. Their most useful message for developers is straightforward: secure AI is not just a model that gives good answers. It is a system with controlled data, tracked models, tested interfaces, accountable humans, monitored behaviour and evidence that its safeguards are working.</p>
+<p>The framework is a starting point for better engineering and audit conversations—not a substitute for checking the exact obligations that apply to a particular organisation or use case.</p>
+<p>For more on the technical side of AI assurance, read our article on <a href="/blog/alphaproof-code-formal-verification-signal">AlphaProof Code and formal verification</a>.</p>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW02&amp;refcode=CISG-2026-04" target="_blank" rel="noopener">CERT-In: AI Security Auditing Guidelines v1.0 — official listing</a> (dated 4 November 2026).</li>
+<li><a href="https://www.cert-in.org.in/Downloader?fileName=CIGU-2026-0004.pdf&amp;pageid=6&amp;type=2" target="_blank" rel="noopener">CERT-In: Artificial Intelligence (AI) Security Auditing Guidelines (PDF)</a> — primary source for scope, risk tiers, audit domains and controls.</li>
+<li><a href="https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf" target="_blank" rel="noopener">CERT-In: Cyber Security Directions, 28 April 2022</a> — source of the six-hour reporting requirement for specified cyber incidents.</li>
+<li><a href="https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf" target="_blank" rel="noopener">CERT-In: FAQs on the 2022 Cyber Security Directions</a> — clarifications on incident reporting.</li>
+</ul>

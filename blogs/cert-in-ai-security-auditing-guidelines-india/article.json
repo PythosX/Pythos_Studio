@@ -1,0 +1,23 @@
+{
+  "title": "CERT-In’s AI Security Auditing Guidelines: What Indian Developers Should Know",
+  "seoTitle": "CERT-In AI Security Auditing Guidelines 2026 Explained",
+  "excerpt": "India’s CERT-In published AI Security Auditing Guidelines v1.0 on 4 November 2026. Understand the four risk tiers, nine audit domains and what they mean for AI teams.",
+  "description": "A developer-friendly explanation of CERT-In’s November 2026 AI security auditing framework, including risk tiers, privacy, model security and oversight.",
+  "category": "Cybersecurity",
+  "tags": [
+    "CERT-In",
+    "AI security",
+    "India AI policy",
+    "AI governance",
+    "AI auditing",
+    "privacy"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 10,
+  "cover": "images/cover.webp",
+  "coverAlt": "Abstract shield and connected AI model nodes representing secure and auditable artificial intelligence",
+  "featured": false,
+  "published": true
+}
