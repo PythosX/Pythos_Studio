@@ -1,0 +1,23 @@
+{
+  "title": "Can AI Mathematically Prove That Software Is Secure? Inside AlphaProof Code",
+  "seoTitle": "AlphaProof Code: AI, Lean and Formal Verification Explained",
+  "excerpt": "Google DeepMind used AI agents and Lean to prove selected security properties of Signal’s compiled code. Here is what was proved—and what a proof cannot promise.",
+  "description": "Understand AlphaProof Code, formal verification, Lean and how Google DeepMind proved selected security properties of Signal’s implementation.",
+  "category": "Cybersecurity",
+  "tags": [
+    "AlphaProof Code",
+    "formal verification",
+    "Lean",
+    "Google DeepMind",
+    "Signal",
+    "software security"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 9,
+  "cover": "images/cover.webp",
+  "coverAlt": "Abstract mathematical proof represented by connected code blocks and a verified check symbol",
+  "featured": false,
+  "published": true
+}

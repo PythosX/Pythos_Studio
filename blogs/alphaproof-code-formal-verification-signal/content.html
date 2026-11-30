@@ -1,0 +1,64 @@
+<p>Software security is usually discussed in terms of testing, code review and vulnerability scanning. Those methods are essential, but they have a shared limitation: they examine selected inputs, paths or patterns. What if a team could instead write down a precise security property and mathematically prove that a program satisfies it?</p>
+<p>That is the idea behind <strong>formal verification</strong>. On 10 November 2026, Google DeepMind announced AlphaProof Code, a multi-agent AI framework used to prove selected security properties of <code>libsignal</code>, the reference implementation of the Signal protocol, down to compiled machine code.</p>
+<div class="callout"><b>What the result means</b>AlphaProof Code did not prove that every part of Signal, every device or every possible use of the app is perfectly secure. It produced machine-checked proofs for specific, carefully defined security properties under an explicit mathematical model and its assumptions.</div>
+
+<h2>Why ordinary software testing is not enough</h2>
+<p>Imagine a function that checks whether a user is allowed to open a private document. A test suite might try a valid user, an invalid user, an expired session and several unusual inputs. If all tests pass, that is useful evidence.</p>
+<p>But the number of possible inputs and execution paths can be enormous. A test suite cannot usually try every possible state, timing, combination or sequence. A bug may hide in a case no test author thought to include.</p>
+<p>Formal verification approaches the problem differently. Engineers describe what a program is supposed to guarantee using a formal specification, then construct a proof that the implementation satisfies that specification. The proof is checked by a small trusted proof-checking system.</p>
+
+<h2>What is formal verification?</h2>
+<p>A formal specification is a precise mathematical description of expected behaviour. It can describe conditions that must hold before a function runs, what must be true after it finishes, or what security property must remain true across a sequence of operations.</p>
+<p>For a simple example, consider a function that transfers money between two accounts. A specification might state that if the transfer succeeds, the total balance across both accounts remains unchanged, and neither account becomes negative. A formal proof aims to establish that the implementation always satisfies those stated conditions within the model.</p>
+<p>This is stronger than checking a handful of examples—but it is only as meaningful as the specification. If the specification forgets an important requirement, a proof can be mathematically correct while the system still fails to meet the real-world need.</p>
+
+<h2>What are Lean and a proof kernel?</h2>
+<p><a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a> is a programming language and interactive theorem prover. It lets people express mathematical definitions and theorems, then provide proof terms that a small kernel checks. The kernel is important because it does not need to trust the AI agent that proposed a proof. It checks whether the proof actually follows from the accepted definitions and assumptions.</p>
+<p>In an AI-assisted workflow, a model may search for a proof strategy, write a candidate proof and revise it when the checker rejects it. The model can make mistakes; the point is that a proof is not accepted merely because the model says it is correct. The checker must validate it.</p>
+
+<h2>What AlphaProof Code did with Signal</h2>
+<p>Signal's protocol uses cryptography to protect messages and sessions. The challenge is not only to show that the protocol design has desirable properties. The implementation must preserve those properties after code is compiled and executed.</p>
+<p>According to the <a href="https://deepmind.google/blog/introducing-alphaproof-code/" target="_blank" rel="noopener">Google DeepMind announcement</a> and its <a href="https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf" target="_blank" rel="noopener">technical paper</a>, AlphaProof Code combined three major pieces:</p>
+<ol>
+<li><strong>Human-guided specifications:</strong> researchers and AI agents translated Signal's security goals into formal Lean specifications. Human experts reviewed the specifications before the proving work.</li>
+<li><strong>A model of compiled code:</strong> the team formalised the relevant AArch64 machine-code execution semantics and connected the implementation to the protocol model.</li>
+<li><strong>Autonomous prover agents:</strong> a team of agents generated proofs. Lean's kernel checked the resulting proof terms against the approved specifications.</li>
+</ol>
+<p>The research reports roughly 6.5 million lines of machine-checked Lean proof code, supported by around 26,000 lines of trusted specifications and AArch64 semantics. The proofs cover properties including forward secrecy, authentication, post-compromise security and handshake secrecy for parts of Signal's PQXDH handshake and Triple Ratchet protocol.</p>
+<p>One particularly important detail is the level of the proof: the researchers connected protocol-level claims to the unmodified compiled implementation, rather than stopping at a high-level design or a separate toy implementation.</p>
+
+<h2>Why machine-code-level verification matters</h2>
+<p>Source code is transformed by compilers and linked into executable programs. A proof about an abstract algorithm does not automatically show that a particular compiled binary behaves exactly as intended. Compiler behaviour, low-level memory operations and implementation details can create gaps between a design and the software people actually run.</p>
+<p>AlphaProof Code's approach models relevant machine instructions and execution behaviour, then proves a relationship between the executable and the security model. That is a demanding task, especially for existing production software that was not originally written with formal verification in mind.</p>
+
+<h2>What the result does not prove</h2>
+<p>This is where careful reading matters. “Mathematically proved secure” can sound like an unlimited guarantee, but formal verification always has a scope.</p>
+<ul>
+<li><strong>Properties are specified, not guessed:</strong> the proof establishes the properties written in the specification. It cannot prove requirements nobody included.</li>
+<li><strong>The model has boundaries:</strong> the paper describes a particular execution model and its restrictions. It does not model every operating-system, hardware or deployment behaviour.</li>
+<li><strong>Some assumptions remain trusted:</strong> the work relies on the Lean system, parts of the machine semantics, approved contracts and assumptions about cryptographic primitives.</li>
+<li><strong>It is not a proof of the entire Signal ecosystem:</strong> apps, user devices, account recovery, endpoints, operational processes and every surrounding component are not automatically covered by these theorems.</li>
+<li><strong>Formal verification does not replace engineering review:</strong> specifications and assumptions need independent scrutiny, and the system still needs practical security work.</li>
+</ul>
+<div class="callout warn"><b>Read the scope</b>A proof means “this implementation satisfies these stated properties under these assumptions,” not “the product has no possible security weaknesses.” That distinction is central to understanding formal methods.</div>
+
+<h2>How this differs from conventional AI code review</h2>
+<p>An AI code reviewer may inspect a function and say that it looks safe, or flag a suspicious pattern. That can help a developer find problems, but the result is still an AI-generated assessment. AlphaProof Code uses AI differently: agents help construct formal proof artifacts, and a trusted kernel checks whether those artifacts establish the theorem.</p>
+<p>In other words, the AI does the difficult proof-search work, while the checker provides a much narrower and more reliable acceptance test. The result is not “trust the model”; it is “trust the formal statement, the assumptions and the proof-checking foundation after they have been reviewed.”</p>
+
+<h2>Could this become practical for everyday software?</h2>
+<p>Formal verification has traditionally been expensive because specialists must define properties, build models and prove that complex implementations satisfy them. AI agents may lower some of that cost by helping draft specifications, decompose proof goals and search for proof steps.</p>
+<p>That does not mean every website needs millions of lines of proof. A more realistic path is selective verification: focus on components where failure has a high cost, such as cryptographic libraries, authentication boundaries, payment logic, safety-critical systems and infrastructure components.</p>
+<p>For everyday development, tests, static analysis and careful code review remain practical tools. Formal methods can complement them where a stronger guarantee is worth the investment.</p>
+
+<h2>The takeaway</h2>
+<p>AlphaProof Code is significant because it demonstrates how AI agents can help produce machine-checked proofs about real, compiled software. The most important lesson is not that AI has solved software security. It is that AI may make rigorous verification more accessible—provided people define the right properties, inspect the assumptions and understand exactly what the proof covers.</p>
+<p>For the broader shift toward agents that can work across codebases, read our <a href="/blog/ai-coding-agents-developer-workflow">guide to AI coding agents</a>.</p>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://deepmind.google/blog/introducing-alphaproof-code/" target="_blank" rel="noopener">Google DeepMind: Introducing AlphaProof Code</a> — announcement and overview of the Signal verification work.</li>
+<li><a href="https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf" target="_blank" rel="noopener">Google DeepMind: AlphaProof Code technical paper (PDF)</a> — methodology, properties, machine-code model and trusted computing base.</li>
+<li><a href="https://google-deepmind.github.io/code-verification/" target="_blank" rel="noopener">AlphaProof Code research and verification artifacts</a> — research materials and proof details.</li>
+<li><a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean theorem prover</a> — official language and theorem-proving project.</li>
+</ul>
