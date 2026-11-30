@@ -1,0 +1,22 @@
+{
+  "title": "Browser mein URL type karte hi kya hota hai? Internet ka behind-the-scenes safar",
+  "seoTitle": "URL Type Karne Par Kya Hota Hai? DNS, HTTP aur Browser Explained",
+  "excerpt": "Aap address bar mein website ka naam likhte hain aur kuch seconds mein page saamne aa jaata hai. Lekin DNS, servers, HTTPS aur browser ke beech kya hota hai? Chaliye poora journey samajhte hain.",
+  "description": "Browser mein URL enter karne ke baad DNS lookup, connection, HTTPS, HTTP request aur rendering ka process simple Hinglish mein samjhein.",
+  "category": "Tech Explained",
+  "tags": [
+    "browser",
+    "dns",
+    "http",
+    "internet",
+    "web-basics"
+  ],
+  "author": "Pythos Studio",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "readingTime": 7,
+  "cover": "images/cover.svg",
+  "coverAlt": "Abstract browser address bar connected to DNS nodes and a glowing web server",
+  "featured": false,
+  "published": true
+}

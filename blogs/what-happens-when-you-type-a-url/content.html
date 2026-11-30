@@ -1,0 +1,50 @@
+<p>Aap browser kholte hain, <code>pythosstudio.in</code> type karte hain aur Enter daba dete hain. Thodi der mein website screen par aa jaati hai. Ye itna normal lagta hai ki hum kabhi sochte hi nahi ki beech mein kitne systems kaam kar rahe hote hain.</p>
+<p>Actually, browser ko website ka naam pata hona aur us website ke server tak pahunchna do alag problems hain. Is journey mein DNS, network connection, HTTPS, HTTP request aur browser rendering sab apna role play karte hain.</p>
+<div class="callout"><b>Short version</b>Browser pehle domain ka server address find karta hai, phir secure connection banata hai, page ke liye request bhejta hai, response receive karta hai aur HTML/CSS/JavaScript ko screen par render karta hai.</div>
+
+<h2>1. URL sirf website ka naam nahi hota</h2>
+<p>URL (Uniform Resource Locator) ek address hota hai jo browser ko batata hai ki kis resource tak jaana hai. Example:</p>
+<pre><code class="language-text">https://www.example.com/blog/article?ref=home</code></pre>
+<ul><li><strong>https:</strong> communication protocol, yani secure HTTP.</li><li><strong>www.example.com:</strong> domain/host name.</li><li><strong>/blog/article:</strong> requested path.</li><li><strong>?ref=home:</strong> query parameter.</li></ul>
+<p>Browser URL ko parse karta hai taaki use samajh aaye ki connection kahan aur kis resource ke liye banana hai.</p>
+
+<h2>2. DNS: Internet ki contact list</h2>
+<p>Computer network par servers ko IP address se reach karta hai. Lekin humans ke liye <code>142.250.x.x</code> jaise numbers yaad rakhna mushkil hai. Isliye hum domain names use karte hain.</p>
+<p>DNS (Domain Name System) domain name ko IP address se map karne mein help karta hai. Isse internet ki contact list samajh sakte hain: naam search karo, corresponding address mil jaata hai.</p>
+<p>Browser ya operating system ke paas cached answer ho toh lookup jaldi complete ho sakta hai. Warna DNS resolver ko answer find karna padta hai.</p>
+<div class="callout"><b>Beginner trap</b>DNS website ka page download nahi karta. DNS ka kaam domain ke liye network address discover karna hai. Actual website content baad mein server se aata hai.</div>
+
+<h2>3. Server tak connection banta hai</h2>
+<p>IP address milne ke baad browser server se connection establish karta hai. HTTPS websites mein aam taur par TCP ke upar TLS ya HTTP/3 ke saath QUIC use hota hai. Exact transport protocol browser aur server support par depend karta hai.</p>
+<p>TLS handshake ke dauraan browser server certificate verify karta hai aur encryption keys establish hoti hain. Iska purpose ye ensure karna hai ki communication encrypted ho aur browser expected website se baat kar raha ho.</p>
+
+<h2>4. HTTP request jaati hai</h2>
+<p>Connection ready hone par browser resource ke liye HTTP request bhejta hai. Simple example:</p>
+<pre><code class="language-http">GET /blog/article HTTP/1.1
+Host: www.example.com
+Accept: text/html</code></pre>
+<p>Server request process karta hai. Static site mein server stored HTML return kar sakta hai; dynamic app mein backend code, database ya other services se data lekar response bana sakta hai.</p>
+
+<h2>5. Server response bhejta hai</h2>
+<p>Response mein status code, headers aur body hoti hai. Example: <code>200 OK</code> ka matlab request successful thi. <code>404</code> ka matlab requested resource nahi mila. <code>500</code> server-side error indicate karta hai.</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;!doctype html&gt;
+&lt;html&gt;...&lt;/html&gt;</code></pre>
+<p>HTML ke saath browser ko CSS, JavaScript, images, fonts aur other resources ke liye additional requests bhi karni pad sakti hain.</p>
+
+<h2>6. Browser page ko screen par kaise banata hai?</h2>
+<p>Browser HTML parse karke DOM (Document Object Model) banata hai. CSS parse karke style information process hoti hai. In dono se browser layout calculate karta hai, phir pixels paint karta hai.</p>
+<ul><li><strong>HTML:</strong> page ka structure.</li><li><strong>CSS:</strong> appearance aur layout.</li><li><strong>JavaScript:</strong> interaction aur dynamic behaviour.</li></ul>
+<p>JavaScript page ko update kar sakta hai, aur images/fonts load hone par browser rendering ko update kar sakta hai. Isi wajah se kabhi page ka text pehle aur images baad mein dikhte hain.</p>
+
+<h2>Ek quick journey recap</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Kya hota hai?</th></tr></thead><tbody><tr><td>URL parsing</td><td>Browser address ke parts samajhta hai</td></tr><tr><td>DNS lookup</td><td>Domain ka IP address find hota hai</td></tr><tr><td>Connection</td><td>Browser server se secure connection banata hai</td></tr><tr><td>HTTP request</td><td>Browser resource maangta hai</td></tr><tr><td>Response</td><td>Server data aur status bhejta hai</td></tr><tr><td>Rendering</td><td>Browser page ko display karta hai</td></tr></tbody></table></div>
+
+<h2>Agar website open nahi ho rahi toh?</h2>
+<ul><li>Domain galat type hua ho sakta hai.</li><li>DNS record update ya resolve nahi ho raha ho sakta.</li><li>Server down ya overloaded ho sakta hai.</li><li>TLS certificate ya network connection mein issue ho sakta hai.</li><li>Requested page exist nahi karti ho sakti.</li></ul>
+<p>Isliye “website nahi chal rahi” ek single type ki problem nahi hoti. Error message aur browser DevTools ka Network tab cause narrow down karne mein help karte hain.</p>
+
+<h2>Ab aage kya explore karein?</h2>
+<p>Ab aapko browser ke behind-the-scenes journey ka basic idea hai. Next time jab aap website deploy karein, toh DNS, hosting aur HTTPS ka role zyada clearly samajh aayega. Apni site ko live karne ke liye <a href="/blog/git-github-for-beginners">Git aur GitHub beginner guide</a> bhi explore karein.</p>
