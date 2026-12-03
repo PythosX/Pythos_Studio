@@ -1,6 +1,7 @@
 # Pythos Studio
 
-Hinglish tech blog: zero dependencies, build step ke bina chalne wali static website. Plain HTML, CSS aur ES-module JavaScript. Vercel par seedha deploy hoti hai.
+Hinglish tech blog:
+zero dependencies, build step ke bina chalne wali static website. Plain HTML, CSS aur ES-module JavaScript. Vercel par seedha deploy hoti hai.
 
 ## Features
 
@@ -114,3 +115,5 @@ vercel.json  robots.txt  sitemap.xml
 ## Article page error fix (v1.1)
 - `npm run build` ab har article ke liye real page `blog/<slug>/index.html` banata hai, isliye `/blog/<slug>` bina rewrite ke bhi chalta hai (Vercel, GitHub Pages, koi bhi static host). Social link previews bhi ab article-wise dikhte hain.
 - Naya article add karne ke baad: `npm run check`, phir `npm run build`, aur `blog/` folder bhi commit karein.
+
+Developed By PythosX
